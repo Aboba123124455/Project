@@ -30,7 +30,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final _nextLessonKey = GlobalKey<NextLessonCardState>();
 
-  // В seed-данных: 1 — инструктор, 2 — админ, 3 — курсант
+
   static const int _studentId = 3;
 
   void _showLessonDetails(Map<String, Object?> lesson) {
@@ -194,7 +194,7 @@ class NextLessonCardState extends State<NextLessonCard> {
     return AppDatabase.instance.getNextLesson(studentId: widget.studentId);
   }
 
-  /// Можно вызвать снаружи: _nextLessonKey.currentState?.reload();
+
   void reload() {
     setState(() {
       _lessonFuture = _fetchLesson();

@@ -46,7 +46,7 @@ class AppDatabase {
   }
 
   Future<void> _createTables(Database db) async {
-    // 1. Учебные группы
+    // Учебные группы
     await db.execute('''
       CREATE TABLE study_groups (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -55,7 +55,7 @@ class AppDatabase {
       );
     ''');
 
-    // 2. Пользователи и прогресс
+    // Пользователи и прогресс
     await db.execute('''
       CREATE TABLE users (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -75,7 +75,7 @@ class AppDatabase {
       );
     ''');
 
-    // 3. Инструкторы
+    // Инструкторы
     await db.execute('''
       CREATE TABLE instructors (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -89,7 +89,7 @@ class AppDatabase {
       );
     ''');
 
-    // 4. Занятия и слоты записи
+    //  Занятия и слоты записи
     await db.execute('''
       CREATE TABLE driving_lessons (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -107,7 +107,7 @@ class AppDatabase {
       );
     ''');
 
-    // 5. Вопросы ПДД
+    //  Вопросы ПДД
     await db.execute('''
       CREATE TABLE exam_questions (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -120,7 +120,7 @@ class AppDatabase {
       );
     ''');
 
-    // 6. Варианты ответа
+    //  Варианты ответа
     await db.execute('''
       CREATE TABLE exam_options (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -131,7 +131,7 @@ class AppDatabase {
       );
     ''');
 
-    // 7. История ответов
+    // История ответов
     await db.execute('''
       CREATE TABLE exam_attempts (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -447,7 +447,7 @@ class AppDatabase {
     ''', [userId]);
   }
 
-  // --- Администрирование пользователей ---
+  //  Администрирование пользователей
 
   Future<List<Map<String, Object?>>> getUsers() async {
     final db = await database;
